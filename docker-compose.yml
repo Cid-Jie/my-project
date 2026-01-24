@@ -1,0 +1,70 @@
+version: "3.9"
+
+services:
+
+  traefik:
+    image: traefik:v3.5
+    container_name: traefik
+    command:
+      - "--entrypoints.web.address=:80"
+      - "--providers.file.filename=/traefik/dynamic.yml"
+      - "--api.insecure=true"
+    ports:
+      - "80:80"
+      - "8081:8080"
+    volumes:
+      - ./infra/traefik/dynamic.yml:/traefik/dynamic.yml:ro
+    networks:
+      - app
+
+  backend:
+    build:
+      context: ./apps/backend
+      dockerfile: Dockerfile
+    container_name: backend
+    volumes:
+      - ./apps/backend/symfony:/var/www/html:cached
+    networks:
+      - app
+      - internal
+
+  frontend:
+    build:
+      context: ./apps/frontend
+      dockerfile: Dockerfile
+    container_name: frontend
+    networks:
+      - app
+
+  adminer:
+    image: adminer:latest
+    container_name: adminer
+    labels:
+    - "traefik.enable=true"
+    networks:
+      - app
+      - internal
+
+  mariadb:
+    image: mariadb:10.11
+    container_name: mariadb
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    labels:
+      - "traefik.enable=false"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    networks:
+      - internal
+
+networks:
+  app:
+    driver: bridge
+  internal:
+    driver: bridge
+
+volumes:
+  mariadb_data:
