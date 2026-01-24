@@ -21,6 +21,7 @@
 ```bash
 git clone git@github.com:ton-org/mon-projet.git
 cd mon-projet
+```
 
 2. Créer le fichier `.env` à partir du fichier `.env.example` :
 ```bash
