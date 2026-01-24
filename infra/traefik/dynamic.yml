@@ -1,0 +1,35 @@
+http:
+  routers:
+    frontend:
+      rule: "Host(`vue.local`)"
+      service: frontend-service
+      entryPoints:
+        - web
+
+    backend:
+      rule: "Host(`api.local`)"
+      service: backend-service
+      entryPoints:
+        - web
+
+    adminer:
+      rule: "Host(`db.localhost`)"
+      service: adminer-service
+      entryPoints:
+        - web
+
+  services:
+    frontend-service:
+      loadBalancer:
+        servers:
+          - url: "http://frontend:80"
+
+    backend-service:
+      loadBalancer:
+        servers:
+          - url: "http://backend:80"
+
+    adminer-service:
+      loadBalancer:
+        servers:
+          - url: "http://adminer:8080"
