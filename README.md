@@ -1,28 +1,59 @@
-## Stack
+# Mon Projet Docker Symfony + Vue + MariaDB + Traefik
 
-- Backend : Symfony + Php + Apache
+## Stack
+- Backend : Symfony + PHP + Apache
 - Frontend : Vue
-- DB: MariaDB + Adminer pour l'interface de gestion
+- Base de données : MariaDB + Adminer pour l'interface
 - Reverse Proxy : Traefik v3
-- Docker Compose : orchestrater les containers
+- Orchestration : Docker Compose
+
+## Prérequis
+- Docker
+- Docker Compose
+- Ajouter ces lignes dans `/etc/hosts` (ou `C:\Windows\System32\drivers\etc\hosts` sur Windows) :
+127.0.0.1 api.local
+127.0.0.1 vue.local
+127.0.0.1 db.localhost
 
 ## Lancer le projet
 
+1. Cloner le repo :
+```bash
+git clone git@github.com:ton-org/mon-projet.git
+cd mon-projet
+
+2. Créer le fichier `.env` à partir du fichier `.env.example` :
+```bash
+cp .env.example .env
+```
+
+3. Construire et démarrer les containers :
 ```bash
 docker compose up --build -d
+```
 
-
-## Vérifier l'état des containers
-
+4. Installer les dépendances :
 ```bash
-docker compose ps
-
-## Installer et mettre à jour les dépendances
-
-```bash
-docker exec -it backend bash
+docker compose exec -it backend bash
 composer install
+```
 
-## Stopper les containers
+5. Accéder à l'interface d'administration de MariaDB :
+```bash
+http://db.localhost:8080
+```
+
+6. Accéder à l'interface de l'API :
+```bash
+http://api.local:80
+```
+
+7. Accéder à l'interface de l'application :
+```bash
+http://vue.local:80
+```
+
+## Stopper le projet
+```bash
 docker compose down
-
+```
