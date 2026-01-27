@@ -14,25 +14,25 @@ class ProgramFixtures extends Fixture implements DependentFixtureInterface
         [
             'title' => 'Wild Series',
             'synopsis' => 'A series of wild adventures',
-            'poster' => 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Wild_Series.jpg/220px-Wild_Series.jpg',
+            'poster' => 'https://pictures.betaseries.com/fonds/poster/56222c69d5e94f21652fed6402f66d24.jpg',
             'category' => 'Action',
         ],
         [
             'title' => 'The Hunger Games',
             'synopsis' => 'A dystopian series of wars',
-            'poster' => 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/The_Hunger_Games_poster.jpg/220px-The_Hunger_Games_poster.jpg',
+            'poster' => 'https://pictures.betaseries.com/fonds/poster/79bdd9ecbc3b0b0888c7d0fb1b20a9f9.jpg',
             'category' => 'Science-Fiction',
         ],
         [
             'title' => 'The Walking Dead',
             'synopsis' => 'A post-apocalyptic series of horrors',
-            'poster' => 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/The_Walking_Dead_%282010%29_poster.jpg/220px-The_Walking_Dead_%282010%29_poster.jpg',
+            'poster' => 'https://pictures.betaseries.com/fonds/poster/d338e649f57a342598ec430862798ad3.jpg',
             'category' => 'Horreur',
         ],
         [
             'title' => 'American Horror Story',
             'synopsis' => 'A post-apocalyptic series of horrors',
-            'poster' => 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/American_Horror_Story_%282010%29_poster.jpg/220px-American_Horror_Story_%282010%29_poster.jpg',
+            'poster' => 'https://pictures.betaseries.com/fonds/poster/a5d17a5df3af1289dcaf993a26326835.jpg',
             'category' => 'Horreur',
         ],
         [
