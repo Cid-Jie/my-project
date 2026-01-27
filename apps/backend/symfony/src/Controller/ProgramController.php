@@ -1,5 +1,7 @@
 <?php
 
+namespace App\Controller;
+
 use App\Entity\Program;
 use App\Repository\CategoryRepository;
 use App\Repository\ProgramRepository;
@@ -10,7 +12,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/api/programs')]
-class ProgramController extends AbstractController
+final class ProgramController extends AbstractController
 {
     #[Route('', methods: ['GET'])]
     public function index(ProgramRepository $repo): JsonResponse
